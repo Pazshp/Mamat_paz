@@ -1,29 +1,30 @@
 // 123456789
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
-#include <stdlib.h>
 
-int main1() {
-	int length_of_str = 1000;
-	char str[length_of_str];
-	int arr[10] = {0};
-	char output[20] = {'s'};
+#define MAX_LEN 1001
+
+int main() {
+	char str[MAX_LEN];
+	int counts[10] = {0};
+	int len, i;
+
 	scanf("%s", str);
-	for (int i = 0; i < length_of_str; i++) {
-		if (str[i] == '\0') {
-			break;
-		}
-		else if (str[i] >= '0' && str[i] <= '9') {
-			arr[str[i]-'0']++;
+	len = strlen(str);
+
+	for (i = 0; i < len; i++) {
+		if (str[i] >= '0' && str[i] <= '9') {
+			counts[str[i] - '0']++;
 		}
 	}
-	for (int i = 0; i < 20; i+=2) {
-		output[i] = (char)('0' + (char)arr[(int)i/2]);
-		output[i + 1] = ' ';
+
+	for (i = 0; i < 10; i++) {
+		if (i < 9) {
+			printf("%d ", counts[i]);
+		} else {
+			printf("%d\n", counts[i]);
+		}
 	}
-	output[19] = '\0';
-	printf("%s", output);
-    /* Enter your code here. Read input from STDIN. Print output to STDOUT */    
-    return 0;
+
+	return 0;
 }

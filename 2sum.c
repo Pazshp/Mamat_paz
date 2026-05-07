@@ -20,8 +20,14 @@ int main() {
 }
 
 void twoSum(int nums[], int nums_size, int target) {
-	/* YOUR CODE HERE */
+	int i, j;
+
+	for (i = 0; i < nums_size; i++) {
+		for (j = i + 1; j < nums_size; j++) {
+			if (nums[i] + nums[j] == target) {
+				printf("(%d, %d)\n", i, j);
+				return;
+			}
+		}
+	}
 }
-
-int findMatching(int target, int nums[], )
-
